@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+</head>
+
+<body class="bg-gray-100 p-6 bg-gray-200">
+    <div class="flex justify-between mb-4 ml-10 mr-10">
+        <h3 id="heading" class="text-5xl font-bold mb-6 text-center">Products</h3>
+
+        <form action="{% url 'create_product' %}">
+            {% csrf_token %}
+            <button type="submit" class="bg-blue-900 text-white px-5 py-2 rounded hover:bg-blue-700 transition">Add Product +</button>
+        </form>
+
+    </div>
+
+    <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        {% for product in products %}
+        <li id="list" class="bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
+            <img src="{{ product.image }}" alt="{{ product.name }}" class="w-full h-48 object-cover" />
+            <div class="p-4 flex flex-col flex-grow">
+                <a href="{% url 'product_detail' id=product.id %}"
+                    class="text-xl font-semibold mb-2 hover:text-blue-600">
+                    {{ product.name }}
+                </a>
+                <p class="text-gray-700 flex-grow mb-4">{{ product.description }}</p>
+                <p class="font-bold text-lg mb-3">Ksh {{ product.price }}</p>
+                <a href="#" class="bg-blue-600 text-white text-center py-2 rounded hover:bg-blue-700 transition">
+                    Buy Now
+                </a>
+            </div>
+        </li>
+        {% empty %}
+        <p class="col-span-full text-center text-gray-500">No products found.</p>
+        {% endfor %}
+    </ul>
+</body>
+
+
+</html>
